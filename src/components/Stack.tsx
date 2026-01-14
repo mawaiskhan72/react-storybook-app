@@ -6,20 +6,23 @@ interface StackProps {
   direction?: 'row' | 'column';
   wrap?: boolean;
   children: React.ReactNode;
+  style?: React.CSSProperties;
 }
 
 const Stack: React.FC<StackProps> = ({
   spacing = 2,
   direction = 'row',
   wrap = false,
-  children
+  children,
+  style: customStyle = {}
 }) => {
-  const style: React.CSSProperties = {
+  const style = {
     display: 'flex',
     gap: `${spacing * 0.25}rem`,
     flexWrap: wrap ? 'wrap' : 'nowrap',
     flexDirection: direction,
-  };
+    ...customStyle
+  } as React.CSSProperties;
 
   return <div style={style}>{children}</div>;
 };
